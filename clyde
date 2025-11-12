@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dial Tracker</title>
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f9fafb;
+    }
+    h1 {
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .tracker {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 320px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 20px;
+      background: #e5e7eb;
+      border-radius: 10px;
+      margin-top: 1rem;
+      overflow: hidden;
+    }
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .stats {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="tracker">
+    <h1>📞 Dial Tracker</h1>
+    <label for="dials">Enter current dials:</label>
+    <input type="number" id="dials" min="0" max="250" placeholder="e.g. 120" />
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+    <div class="stats">
+      <p id="remaining">0 of 250 dials completed</p>
+      <p id="percent">0% complete</p>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById("dials");
+    const progress = document.getElementById("progress");
+    const remaining = document.getElementById("remaining");
+    const percent = document.getElementById("percent");
+    const goal = 250;
+
+    input.addEventListener("input", () => {
+      const current = parseInt(input.value) || 0;
+      const completed = Math.min(current, goal);
+      const pct = Math.min((completed / goal) * 100, 100).toFixed(1);
+      const left = Math.max(goal - completed, 0);
+
+      progress.style.width = `${pct}%`;
+      remaining.textContent = `${completed} of ${goal} dials completed (${left} remaining)`;
+      percent.textContent = `${pct}% complete`;
+    });
+  </script>
+</body>
+</html>
